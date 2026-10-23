@@ -1,7 +1,6 @@
 <?php
 
-$unfoldrArrayImpl = function($isNothing, $fromJust, $fst, $snd, $f, $b) use (&$unfoldrArrayImpl) {
-    
+$unfoldrArrayImpl = function ($isNothing, $fromJust, $fst, $snd, $f, $b) {
     $result = [];
     $value = $b;
     while (true) {
