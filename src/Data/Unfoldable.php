@@ -3,8 +3,10 @@
 $unfoldrArrayImpl = function ($isNothing, $fromJust, $fst, $snd, $f, $b) {
     $result = [];
     $value = $b;
-    if (\class_exists(\Data\Maybe\Data_Maybe_Just::class, false)
-        && \class_exists(\Data\Tuple\Data_Tuple_Tuple::class, false)) {
+    if (
+        \class_exists(\Data\Maybe\Data_Maybe_Just::class, false) &&
+        \class_exists(\Data\Tuple\Data_Tuple_Tuple::class, false)
+    ) {
         while (true) {
             $maybe = $f($value);
             if ($maybe instanceof \Data\Maybe\Data_Maybe_Just) {
