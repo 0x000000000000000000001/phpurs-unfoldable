@@ -1,6 +1,16 @@
 <?php
+declare(strict_types=1);
 
-$unfoldrArrayImpl = function ($isNothing, $fromJust, $fst, $snd, $f, $b) {
+namespace Data\Unfoldable;
+
+function unfoldrArrayImpl(
+    callable $isNothing,
+    callable $fromJust,
+    callable $fst,
+    callable $snd,
+    callable $f,
+    mixed $b,
+): array {
     $result = [];
     $value = $b;
     if (
@@ -37,7 +47,4 @@ $unfoldrArrayImpl = function ($isNothing, $fromJust, $fst, $snd, $f, $b) {
         $result[] = $fst($tuple);
         $value = $snd($tuple);
     }
-};
-
-$exports['unfoldrArrayImpl'] = $unfoldrArrayImpl;
-return $exports;
+}
